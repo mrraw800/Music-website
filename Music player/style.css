@@ -1,0 +1,172 @@
+* {
+    margin: 0;
+    padding: 0;
+
+}
+
+body {
+    margin: 0;
+    font-family: 'poppins',sans-serif;
+    background-color: #0d1117;
+}
+
+.container {
+    display: flex;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    background: #151A22;
+    width: 250px;
+    height: 100vh;
+    padding: 20px;
+    /* justify-content: space-between; */
+}
+
+
+.logo {
+    color: white;
+    font-size: 65px;
+    margin-bottom: 40px;
+   
+      /* Outline effect */
+  -webkit-text-stroke: 0.5px black;
+
+  /* Slight shadow for depth */
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.6);
+  border-radius: 20px;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    box-shadow: white;
+}
+
+.menu li {
+    font-family: 'Anton', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: white;
+     box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+    margin: 12px;
+
+    text-align: center;
+    font-style: center;
+
+     /* Outline effect */
+  -webkit-text-stroke: 0.5px black;
+
+  /* Slight shadow for depth */
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.6);
+
+  border-radius: 20px 20px 20px 20px;
+
+  border: 2px solid wheat;
+}
+
+.menu li:hover, .menu .active {
+    background: #bd916f;
+
+
+    border-radius: 20px 20px 20px 20px;
+}
+
+.category {
+    background-color: #808000;
+}
+.artists {
+    background-color: #465048;
+}
+
+
+
+
+
+.playlist p {
+    margin-top: 20px;
+    font-size: 28px;
+    color: #d4dee7;
+    background: #C19A6B;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Anton', sans-serif;
+     box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+      /* Outline effect */
+  -webkit-text-stroke: 0.5px black;
+  text-align: center;
+  font-style: center;
+    width: 230PX;
+    margin-left: 10PX;
+    border-radius: 20px 20px 20px 20px;
+    border: 2px solid wheat;
+}
+
+.playlist ul {
+    list-style: none;
+    padding: 0;
+}
+
+.playlist li {
+    padding: 10px 0;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffd1dc;
+    width: 180px;
+    margin-left: 45px;
+    border-radius: 20px 20px 20px 20px;
+}
+
+
+
+.vibe, .boost, .Energy {
+    font-family: 'Anton', sans-serif;
+     box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+      /* Outline effect */
+  -webkit-text-stroke: 0.5px black;
+  text-align: center;
+    font-style: center;
+    background: green;
+    border: 2px solid black;
+    color: black;
+    margin: 15px;
+    border: 2px solid wheat;
+}
+
+
+
+
+
+
+.logout {
+    padding: 10px;
+    font-size: 18px;
+    border: none;
+    background: red;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 100px;
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+      /* Outline effect */
+  -webkit-text-stroke: 0.5px black;
+
+  /* Slight shadow for depth */
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.6);
+  border-radius: 20px 20px 20px 20px;
+  border: 2px solid wheat;
+}
+
+#playlistItems {
+    transition: all 0.3s ease;
+    
+}
+
+.hidden {
+    display: none;
+}
