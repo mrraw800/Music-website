@@ -68,21 +68,26 @@ body {
   border: 2px solid wheat;
 }
 
-.menu li:hover, .menu .active {
+.active:hover {
     background: #bd916f;
-
+    cursor: pointer;
 
     border-radius: 20px 20px 20px 20px;
 }
 
-.category {
-    background-color: #808000;
-}
-.artists {
-    background-color: #465048;
+.category:hover {
+    background: #2a691b;
+    cursor: pointer;
+
+    border-radius: 20px 20px 20px 20px;
 }
 
+.artists:hover {
+    background: #465048;
+    cursor: pointer;
 
+    border-radius: 20px 20px 20px 20px;
+}
 
 
 
@@ -90,7 +95,7 @@ body {
     margin-top: 20px;
     font-size: 28px;
     color: #d4dee7;
-    background: #C19A6B;
+    /* background: #C19A6B; */
     font-weight: bold;
     cursor: pointer;
     font-family: 'Anton', sans-serif;
@@ -104,6 +109,12 @@ body {
     border-radius: 20px 20px 20px 20px;
     border: 2px solid wheat;
 }
+.playlist p:hover {
+    background: #C19A6B;
+    cursor: pointer;
+    border-radius: 20px 20px 20px 20px;
+}
+
 
 .playlist ul {
     list-style: none;
@@ -130,11 +141,28 @@ body {
   -webkit-text-stroke: 0.5px black;
   text-align: center;
     font-style: center;
-    background: green;
     border: 2px solid black;
     color: black;
     margin: 15px;
     border: 2px solid wheat;
+}
+
+.vibe:hover {
+    background: #2a691b;
+    cursor: pointer;
+    border-radius: 20px 20px 20px 20px;
+}
+
+.boost:hover {
+    background: #C19A6B;
+    cursor: pointer;
+    border-radius: 20px 20px 20px 20px;
+}
+
+.Energy:hover {
+    background: darkblue;
+    cursor: pointer;
+    border-radius: 20px 20px 20px 20px;
 }
 
 
@@ -146,8 +174,7 @@ body {
     padding: 10px;
     font-size: 18px;
     border: none;
-    background: red;
-    color: white;
+   
     font-weight: bold;
     border-radius: 8px;
     cursor: pointer;
@@ -160,6 +187,11 @@ body {
   text-shadow: 2px 2px 0px rgba(0,0,0,0.6);
   border-radius: 20px 20px 20px 20px;
   border: 2px solid wheat;
+}
+.logout:hover {
+    background: red;
+    cursor: pointer;
+    border-radius: 20px 20px 20px 20px;
 }
 
 #playlistItems {
