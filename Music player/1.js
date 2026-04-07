@@ -1,89 +1,128 @@
-const toggleBtn = document.getElementById('playlistToggles');
-const playlist= document.getElementById('playlistitems');
+/* ════════════════════════════════════════════
+   KARWAAN – Music Player  |  script.js
+   ════════════════════════════════════════════ */
 
-toggleBtn.addEventListener("click", () => {
-playlist.classList.toggle("hidden");
+// ── DOM References ────────────────────────────
+const toggleBtn     = document.getElementById('toggleBtn');
+const sidebar       = document.getElementById('sidebar');
 
-// Optional: Change the button text based on the state
-if(playlist.classList.contains("hidden")) {
-    toggleBtn.innerHTML = "Playlists ▶";
-} else {
-    toggleBtn.innerHTML = "Playlists ▼";
-}
-});
-
-
-const toggleBtn2 = document.getElementById('toggleBtn2');
-const sidebar = document.querySelector('.sidebar'); 
-
-toggleBtn2.addEventListener("click", () => {
-sidebar.classList.toggle("hidden");
-});
-
-// ── Variables ──────────────────────────
 const audio         = document.getElementById('audio');
 const playBtn       = document.getElementById('play');
 const prevBtn       = document.getElementById('prev');
 const nextBtn       = document.getElementById('next');
 const progress      = document.getElementById('progress');
 const volumeControl = document.getElementById('volume-control');
-const currentTime   = document.getElementById('current-time');
-const totalTime     = document.getElementById('total-time');
+const currentTimeEl = document.getElementById('current-time');
+const totalTimeEl   = document.getElementById('total-time');
 const volIcon       = document.getElementById('vol-icon');
 
-// ── Helper: format seconds to m:ss ─────
-function formatTime(seconds) {
-    const m = Math.floor(seconds / 60);
-    const s = Math.floor(seconds % 60).toString().padStart(2, '0');
+const playlistToggle = document.getElementById('playlistToggle');
+const playlistItems  = document.getElementById('playlistItems');
+
+// ── Sidebar Toggle ────────────────────────────
+toggleBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('hidden');
+});
+
+// ── Playlist Toggle ───────────────────────────
+playlistToggle.addEventListener('click', () => {
+    playlistItems.classList.toggle('hidden');
+});
+
+// ── Greeting by Time of Day ───────────────────
+(function setGreeting() {
+    const hour = new Date().getHours();
+    const greetingEl = document.getElementById('greeting');
+    if (!greetingEl) return;
+
+    let greeting = 'Good Evening';
+    if (hour >= 5  && hour < 12) greeting = 'Good Morning';
+    else if (hour >= 12 && hour < 17) greeting = 'Good Afternoon';
+
+    greetingEl.textContent = greeting;
+})();
+
+// ── Helper: Format seconds → m:ss ────────────
+function formatTime(sec) {
+    if (isNaN(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60).toString().padStart(2, '0');
     return `${m}:${s}`;
 }
 
-// ── Play / Pause ────────────────────────
+// ── Play / Pause ──────────────────────────────
 playBtn.addEventListener('click', () => {
     if (audio.paused) {
-        audio.play();
-        playBtn.innerHTML = "<i class='bx bx-pause'></i>";
+        audio.play()
+            .then(() => {
+                playBtn.innerHTML = "<i class='bx bx-pause'></i>";
+            })
+            .catch(err => console.warn('Playback error:', err));
     } else {
         audio.pause();
         playBtn.innerHTML = "<i class='bx bx-play'></i>";
     }
 });
 
-// ── Progress Bar Update ─────────────────
+// ── Previous / Next (stub – extend with song list) ──
+prevBtn.addEventListener('click', () => {
+    audio.currentTime = 0;      // restart current song (replace with prev-song logic)
+});
+
+nextBtn.addEventListener('click', () => {
+    audio.currentTime = 0;      // replace with next-song logic
+    audio.pause();
+    playBtn.innerHTML = "<i class='bx bx-play'></i>";
+});
+
+// ── Progress Bar: update as audio plays ──────
 audio.addEventListener('timeupdate', () => {
-    if (audio.duration) {
-        progress.value = (audio.currentTime / audio.duration) * 100;
-        currentTime.textContent = formatTime(audio.currentTime);
-    }
+    if (!audio.duration) return;
+    const pct = (audio.currentTime / audio.duration) * 100;
+    progress.value = pct;
+    if (currentTimeEl) currentTimeEl.textContent = formatTime(audio.currentTime);
 });
 
-// ── Show total duration when loaded ────
+// ── Total duration once metadata loaded ───────
 audio.addEventListener('loadedmetadata', () => {
-    totalTime.textContent = formatTime(audio.duration);
+    if (totalTimeEl) totalTimeEl.textContent = formatTime(audio.duration);
 });
 
-// ── Seek ────────────────────────────────
+// ── Seek ──────────────────────────────────────
 progress.addEventListener('input', () => {
+    if (!audio.duration) return;
     audio.currentTime = (progress.value / 100) * audio.duration;
 });
 
-// ── Volume ──────────────────────────────
+// ── Volume ────────────────────────────────────
 volumeControl.addEventListener('input', () => {
-    audio.volume = volumeControl.value;
+    const v = parseFloat(volumeControl.value);
+    audio.volume = v;
+    if (!volIcon) return;
 
-    // Change icon based on volume
-    if (volumeControl.value == 0) {
+    if (v === 0)       volIcon.className = 'bx bx-volume-mute';
+    else if (v < 0.4)  volIcon.className = 'bx bx-volume-low';
+    else               volIcon.className = 'bx bx-volume-full';
+});
+
+// Click the volume icon to mute / unmute
+volIcon.addEventListener('click', () => {
+    if (audio.volume > 0) {
+        volIcon._lastVol = audio.volume;
+        audio.volume = 0;
+        volumeControl.value = 0;
         volIcon.className = 'bx bx-volume-mute';
-    } else if (volumeControl.value < 0.5) {
-        volIcon.className = 'bx bx-volume-low';
     } else {
-        volIcon.className = 'bx bx-volume-full';
+        const restore = volIcon._lastVol || 1;
+        audio.volume = restore;
+        volumeControl.value = restore;
+        volIcon.className = restore < 0.4 ? 'bx bx-volume-low' : 'bx bx-volume-full';
     }
 });
 
-// ── Song Ends ───────────────────────────
+// ── Song Ends ─────────────────────────────────
 audio.addEventListener('ended', () => {
     playBtn.innerHTML = "<i class='bx bx-play'></i>";
     progress.value = 0;
-    currentTime.textContent = '0:00';
+    if (currentTimeEl) currentTimeEl.textContent = '0:00';
 });
