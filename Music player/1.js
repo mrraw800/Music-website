@@ -126,3 +126,21 @@ audio.addEventListener('ended', () => {
     progress.value = 0;
     if (currentTimeEl) currentTimeEl.textContent = '0:00';
 });
+
+
+
+const homeBtn = document.getElementById('homeBtn');
+const categoryBtn = document.getElementById('categoryBtn');
+const artistBtn = document.getElementById('artistBtn');
+
+homeBtn.addEventListener('click', () => {
+    window.location.href = 'Home.html';
+});
+
+categoryBtn.addEventListener('click', () => {
+    window.location.href = 'category.html';
+});
+
+artistBtn.addEventListener('click', () => {
+    window.location.href = 'artist.html';
+});
